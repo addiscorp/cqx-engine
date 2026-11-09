@@ -122,4 +122,4 @@ find cannot see a line they have not drawn — and a report is a document.
 
 ## Licence
 
-Apache-2.0
+MIT
