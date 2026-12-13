@@ -14,7 +14,7 @@ try {
   const [dry] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: root }));
   console.log(`npm pack --dry-run: ${dry.id}`);
   for (const file of dry.files) console.log(`  ${file.path} (${file.size} bytes)`);
-  assert.equal(dry.name, '@cqxai/kit');
+  assert.equal(dry.name, '@addiscorp/cqx-engine');
   const [packed] = JSON.parse(execFileSync('npm', ['pack', '--json', '--pack-destination', work], { cwd: root }));
   const consumer = join(work, 'consumer');
   await mkdir(consumer);
@@ -24,9 +24,9 @@ try {
   await writeFile(join(consumer, 'check.mjs'), `
     import assert from 'node:assert/strict';
     import { access, readFile } from 'node:fs/promises';
-    import { policy, band, parsePath, toPath } from '@cqxai/kit/engine';
-    import { Profile, Report, Header } from '@cqxai/kit/ui';
-    import { answer } from '@cqxai/kit/gh';
+    import { policy, band, parsePath, toPath } from '@addiscorp/cqx-engine/engine';
+    import { Profile, Report, Header } from '@addiscorp/cqx-engine/ui';
+    import { answer } from '@addiscorp/cqx-engine/gh';
     assert.equal(policy.readers, 4);
     assert.equal(band(74), 'warn');
     assert.equal(toPath(parsePath('/o/r/abc1234f/packages/p/types', '#T', '')),
@@ -35,14 +35,14 @@ try {
     assert.equal(typeof Report, 'function');
     assert.equal(typeof Header, 'function');
     assert.equal(typeof answer, 'function');
-    const manifestURL = new URL(import.meta.resolve('@cqxai/kit/package.json'));
+    const manifestURL = new URL(import.meta.resolve('@addiscorp/cqx-engine/package.json'));
     const manifest = JSON.parse(await readFile(manifestURL, 'utf8'));
     for (const [name, entry] of Object.entries(manifest.exports)) {
-      await access(new URL(import.meta.resolve('@cqxai/kit' + name.slice(1))));
+      await access(new URL(import.meta.resolve('@addiscorp/cqx-engine' + name.slice(1))));
       for (const file of typeof entry === 'string' ? [entry] : Object.values(entry)) {
         await access(new URL(file, manifestURL));
       }
-      console.log('packed export resolves: @cqxai/kit' + name.slice(1));
+      console.log('packed export resolves: @addiscorp/cqx-engine' + name.slice(1));
     }
     console.log('Packed consumer imports engine, UI and GitHub proxy successfully.');
   `);
