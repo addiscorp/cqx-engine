@@ -1,4 +1,4 @@
-# @cqxai/kit
+# @addiscorp/cqx-engine
 
 The shared engine behind [cqx.dev](https://cqx.dev) and the deka explorer.
 
@@ -8,12 +8,12 @@ latest commit, they are different products that happen to share a name. This
 package is where that decision lives, once.
 
 ```sh
-npm install @cqxai/kit
+npm install @addiscorp/cqx-engine
 ```
 
 ```ts
-import { policy, band } from '@cqxai/kit/engine';
-import type { Dataset, Finding } from '@cqxai/kit/engine';
+import { policy, band } from '@addiscorp/cqx-engine/engine';
+import type { Dataset, Finding } from '@addiscorp/cqx-engine/engine';
 
 policy.opensAt;      // 'release' — a tag is a thing its authors chose
 policy.readers;      // 4 — eight is not worth four more threads
@@ -23,24 +23,24 @@ band(74);            // 'warn'
 
 ## What is in it
 
-**`@cqxai/kit/engine`** — everything the explorer knows that has nothing to do
+**`@addiscorp/cqx-engine/engine`** — everything the explorer knows that has nothing to do
 with how it is drawn: the wasm glue, the worker pool, the GitHub fetching, the
 store, the addressing, the search, and the shapes cqx emits (`Dataset`,
 `Score`, `Rule`, `Finding`, `Package`, `FileNode`, `TypeDecl`, …). `policy`
 holds every default the explorer has an opinion about, each documented with
 the reason it is that number rather than another.
 
-**`@cqxai/kit/ui`** — the explorer itself, as React components. Structure lives
+**`@addiscorp/cqx-engine/ui`** — the explorer itself, as React components. Structure lives
 here because it is the product: two deployments that disagree about where the
 menu is, or how a rule card reads, are two tools. Hosts supply shared theme and
 chrome from `@addiscorp/kit` (e.g., passing `<ThemeToggle />` into `Header`,
 `Report`, or `Profile` via `themeControl` / `endSlot`).
 
-**`@cqxai/kit/gh`** — a runtime-agnostic GitHub proxy: a function from a Request
+**`@addiscorp/cqx-engine/gh`** — a runtime-agnostic GitHub proxy: a function from a Request
 to a Response, so a Cloudflare Worker and a Next route handler are each four
 lines around it.
 
-**`@cqxai/kit/workers/*`** — the analyse and read worker bodies.
+**`@addiscorp/cqx-engine/workers/*`** — the analyse and read worker bodies.
 
 ## What a host supplies
 
@@ -49,7 +49,7 @@ and `@addiscorp/kit/theme/server`), report layout variables (`--head`, `--rail`,
 `--report`), motion rules, and tells Tailwind to scan this package:
 
 ```css
-@source "../node_modules/@cqxai/kit/dist";
+@source "../node_modules/@addiscorp/cqx-engine/dist";
 ```
 
 Hosts may also supply six optional syntax colours read by the code viewer:

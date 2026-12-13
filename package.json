@@ -1,15 +1,15 @@
 {
-  "name": "@cqxai/kit",
+  "name": "@addiscorp/cqx-engine",
   "version": "0.9.0",
   "description": "The shared engine behind cqx.dev and the deka explorer: one answer to what a default is, and one set of shapes for what cqx emits.",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cqxai/kit.git"
+    "url": "git+https://github.com/cqxai/cqx-engine.git"
   },
   "homepage": "https://cqx.dev",
-  "bugs": "https://github.com/cqxai/kit/issues",
+  "bugs": "https://github.com/cqxai/cqx-engine/issues",
   "keywords": [
     "cqx",
     "rust",
@@ -23,6 +23,10 @@
     "dist"
   ],
   "exports": {
+    ".": {
+      "types": "./dist/engine/index.d.ts",
+      "default": "./dist/engine/index.js"
+    },
     "./engine": {
       "types": "./dist/engine/index.d.ts",
       "default": "./dist/engine/index.js"
