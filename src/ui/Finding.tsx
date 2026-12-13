@@ -1,6 +1,7 @@
 import type { Finding as One } from '../engine/index.js';
 
 import { Breakable } from './Breaks.js';
+import { SQUIRCLE_SM } from './classes.js';
 
 /**
  * One finding, shown the way a compiler shows one.
@@ -48,7 +49,7 @@ export function Finding({ finding, remedy }: { finding: One; remedy?: string }) 
       </div>
 
       {finding.text ? (
-        <pre className="mt-[5px] overflow-x-auto whitespace-pre rounded-[5px] border border-rule-soft bg-panel px-2.5 py-[7px] font-mono text-[12px] leading-normal">
+        <pre className={`mt-[5px] overflow-x-auto whitespace-pre ${SQUIRCLE_SM} border border-rule-soft bg-panel px-2.5 py-[7px] font-mono text-[12px] leading-normal`}>
           <code className="text-ink">
             {/* Split so the part being complained about can be marked in
                 place, rather than described underneath. */}

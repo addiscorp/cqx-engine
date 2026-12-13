@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { SQUIRCLE_MD } from './classes.js';
 
 /**
  * Which repository to look at.
@@ -63,7 +64,7 @@ export function RepoInput({
 
   return (
     <form
-      className="group flex items-center gap-[7px] rounded-md border border-rule bg-panel px-[9px] py-[3px] focus-within:border-accent"
+      className={`group flex items-center gap-[7px] ${SQUIRCLE_MD} border border-rule bg-panel px-[9px] py-[3px] focus-within:border-accent`}
       onSubmit={(e) => {
         e.preventDefault();
         submit();

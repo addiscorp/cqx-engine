@@ -1,5 +1,6 @@
 import type { EffectKind } from '../engine/index.js';
 import { EFFECT_LABEL, EFFECT_ORDER } from '../engine/index.js';
+import { SQUIRCLE_XS } from './classes.js';
 
 /**
  * Effects a node carries, dangerous ones first.
@@ -8,7 +9,7 @@ import { EFFECT_LABEL, EFFECT_ORDER } from '../engine/index.js';
  * they are what a card shows.
  */
 const BADGE =
-  'whitespace-nowrap rounded border px-1.5 py-px font-mono text-[10.5px] leading-[1.45]';
+  `whitespace-nowrap ${SQUIRCLE_XS} border px-1.5 py-px font-mono text-[10.5px] leading-[1.45]`;
 
 /** Only the ones worth colouring. The rest read as facts, not warnings. */
 const TONE: Partial<Record<EffectKind, string>> = {

@@ -53,7 +53,6 @@ export { Report as Explorer } from './Report.js';
 export { Profile } from './profile/Profile.js';
 export { useRepo, type Repo } from './useRepo.js';
 export { Score, BAND, toneOf, type Band } from './Score.js';
-export { ThemePicker } from './Theme.js';
 export { Search, SearchButton, useSearchKey } from './Search.js';
 export { ElevationRail, type Elevation } from './ElevationRail.js';
 export { TimeMachine, type TimeMachineTab } from './TimeMachine.js';

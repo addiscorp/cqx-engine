@@ -3,7 +3,7 @@ import { EFFECT_LABEL } from '../../engine/index.js';
 import { pinned } from '../../engine/index.js';
 
 import { Breakable } from '../Breaks.js';
-import { EMPTY, H2, LEDE } from '../classes.js';
+import { EMPTY, H2, LEDE, SQUIRCLE_LG, SQUIRCLE_XS } from '../classes.js';
 
 /**
  * One row per component of a type, with the crate that owns it.
@@ -49,7 +49,7 @@ function Annotation({
   );
 }
 
-const CARD = 'rounded-lg border border-rule-soft bg-panel px-3.5 py-3';
+const CARD = `${SQUIRCLE_LG} border border-rule-soft bg-panel px-3.5 py-3`;
 /* Where search sent you: the edge thickens and takes the mark's colour. */
 const FOUND = 'border-button border-l-[3px]';
 
@@ -93,7 +93,7 @@ export function FunctionsLevel({
                     {f.eff.map((k) => (
                       <span
                         key={k}
-                        className="whitespace-nowrap rounded border border-button px-1.5 py-px font-mono text-[10.5px] leading-[1.45] text-accent"
+                        className={`whitespace-nowrap ${SQUIRCLE_XS} border border-button px-1.5 py-px font-mono text-[10.5px] leading-[1.45] text-accent`}
                       >
                         {EFFECT_LABEL[k]}
                       </span>
