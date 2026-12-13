@@ -17,18 +17,12 @@
     "static-analysis"
   ],
   "sideEffects": [
-    "./dist/workers/*.js",
-    "./dist/brand/brand.css"
+    "./dist/workers/*.js"
   ],
   "files": [
     "dist"
   ],
   "exports": {
-    "./brand": {
-      "types": "./dist/brand/index.d.ts",
-      "default": "./dist/brand/index.js"
-    },
-    "./brand/brand.css": "./dist/brand/brand.css",
     "./engine": {
       "types": "./dist/engine/index.d.ts",
       "default": "./dist/engine/index.js"
@@ -36,14 +30,6 @@
     "./ui": {
       "types": "./dist/ui/index.d.ts",
       "default": "./dist/ui/index.js"
-    },
-    "./theme": {
-      "types": "./dist/theme/index.d.ts",
-      "default": "./dist/theme/index.js"
-    },
-    "./theme/server": {
-      "types": "./dist/theme/server.d.ts",
-      "default": "./dist/theme/server.js"
     },
     "./workers/analyse": {
       "types": "./dist/workers/analyse.d.ts",
@@ -60,12 +46,10 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "brand": "node src/brand/generate.ts",
-    "brand:check": "node src/brand/generate.ts --check",
-    "build": "npm run brand:check && tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build",
-    "test": "npm run build && node tests/brand.mjs && node tests/rank.mjs && node tests/catalog.mjs && node tests/gh.mjs && node tests/source.mjs && node tests/store.mjs && node tests/diff.mjs && node tests/theme.mjs && node tests/wrap.mjs && node tests/consumer.mjs"
+    "test": "npm run build && node tests/rank.mjs && node tests/catalog.mjs && node tests/gh.mjs && node tests/source.mjs && node tests/store.mjs && node tests/diff.mjs && node tests/wrap.mjs && node tests/consumer.mjs"
   },
   "dependencies": {
     "d3-force": "^3.0.0",

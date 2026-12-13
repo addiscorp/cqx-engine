@@ -134,7 +134,7 @@ export function ScoreLevel({
         );
       })}
 
-      <div className="mx-auto mt-[26px] flex w-max justify-center gap-5 rounded-[7px] border border-rule-soft px-3.5 py-[9px] font-mono text-[11px] text-ink-faint">
+      <div className="mx-auto mt-[26px] flex w-max justify-center gap-5 rounded-[7px] supports-[corner-shape:squircle]:[corner-shape:squircle] supports-[corner-shape:squircle]:rounded-[10px] border border-rule-soft px-3.5 py-[9px] font-mono text-[11px] text-ink-faint">
         <span>
           <i className="mr-1.5 inline-block size-2 bg-red [clip-path:polygon(50%_0,100%_100%,0_100%)]" />
           0–49

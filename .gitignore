@@ -1,10 +1,5 @@
 node_modules/
-dist/*
-!dist/brand/
-dist/brand/*
-!dist/brand/brand.css
-!dist/brand/index.js
-!dist/brand/index.d.ts
+dist/
 .tmp/
 *.tsbuildinfo
 .DS_Store

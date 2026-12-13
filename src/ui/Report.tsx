@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import {
   type Host,
@@ -14,7 +14,6 @@ import { useRepo } from './useRepo.js';
 import { Header } from './Header.js';
 import { ElevationRail, type Elevation } from './ElevationRail.js';
 import { RepoInput } from './RepoInput.js';
-import { ThemePicker } from './Theme.js';
 import { TimeMachine, type TimeMachineTab } from './TimeMachine.js';
 import { LevelView } from './LevelView.js';
 import { Search, SearchButton, useSearchKey } from './Search.js';
@@ -127,7 +126,17 @@ export function Scope({
 
 
 
-export function Report({ host }: { host: () => Host }) {
+export function Report({
+  host,
+  themeControl,
+  endSlot,
+}: {
+  host: () => Host;
+  /** Optional host-supplied theme control (e.g. `@addiscorp/kit/theme`'s `ThemeToggle`). */
+  themeControl?: ReactNode;
+  /** Optional trailing controls passed to the header. */
+  endSlot?: ReactNode;
+}) {
   // Everything about which repository, which commit and how it got here lives
   // in the hook, because the profile shell needs exactly the same answers and
   // two copies of them would drift on the first bug either one fixed.
@@ -226,6 +235,8 @@ export function Report({ host }: { host: () => Host }) {
         data={data}
         onGo={go}
         onSearch={() => setSearching(true)}
+        themeControl={themeControl}
+        endSlot={endSlot}
       />
 
       <div className="mx-auto block max-w-[calc(var(--rail)+var(--report))] pb-[60px] pl-0 pr-5 pt-[22px] side:pl-[var(--rail)]">
@@ -316,7 +327,6 @@ export function Report({ host }: { host: () => Host }) {
                 </a>
                 {' '}by{' '}
                 <a href="https://samifou.ad" target="_blank" rel="noopener">Sami Fouad</a>
-                <ThemePicker />
               </footer>
         </main>
       </div>

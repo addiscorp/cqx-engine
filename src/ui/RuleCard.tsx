@@ -4,6 +4,7 @@ import type { Finding, Rule, RuleConfig } from '../engine/index.js';
 import { sourceOf, sourceHeld } from '../engine/index.js';
 
 import { Breakable } from './Breaks.js';
+import { SQUIRCLE_LG, SQUIRCLE_MD, SQUIRCLE_SM } from './classes.js';
 import { Code } from './Code.js';
 
 /**
@@ -129,7 +130,7 @@ export function RuleCard({
   return (
     <div
       className={
-        'rounded-lg border border-rule-soft border-l-[3px] bg-panel ' +
+        `${SQUIRCLE_LG} border border-rule-soft border-l-[3px] bg-panel ` +
         // Quieter when it deducted nothing, said in colour rather than in
         // opacity: opacity makes a stacking context, and the intellisense
         // that hangs off the rule's name was inheriting it — a tooltip you
@@ -185,7 +186,7 @@ export function RuleCard({
                     aria-pressed={z.key === showing}
                     onClick={() => setZoom(z.key)}
                     className={
-                      'rounded-[5px] border px-2 py-[3px] font-mono text-[11px] ' +
+                      `${SQUIRCLE_SM} border px-2 py-[3px] font-mono text-[11px] ` +
                       (z.key === showing
                         ? 'border-button bg-rule-soft text-ink'
                         : 'border-rule-soft text-ink-soft hover:border-button')
@@ -199,7 +200,7 @@ export function RuleCard({
                   <span className="font-mono text-[11px] text-ink-faint">reading the file…</span>
                 ) : null}
               </div>
-              <div className="overflow-hidden rounded-[6px] border border-rule-soft">
+              <div className={`overflow-hidden ${SQUIRCLE_MD} border border-rule-soft`}>
                 <Code
                   lines={slice.body}
                   startLine={slice.start}
@@ -254,7 +255,7 @@ function RuleName({
       </button>
       <span
         role="tooltip"
-        className="pointer-events-none absolute left-0 top-full z-30 mt-1.5 hidden w-[min(92vw,420px)] flex-col gap-2 rounded-lg border border-rule bg-ground p-3 text-left shadow-[0_10px_30px_rgba(0,0,0,0.35)] group-focus-within:flex group-hover:flex"
+        className={`pointer-events-none absolute left-0 top-full z-30 mt-1.5 hidden w-[min(92vw,420px)] flex-col gap-2 ${SQUIRCLE_LG} border border-rule bg-ground p-3 text-left shadow-[0_10px_30px_rgba(0,0,0,0.35)] group-focus-within:flex group-hover:flex`}
       >
         <span className="font-mono text-[12px] font-semibold text-ink">[{id}]</span>
         <span className="text-[12.5px] leading-snug text-ink-soft">{rule.describes}</span>
@@ -299,7 +300,7 @@ function RuleName({
           ))}
         </span>
         {config && config.source === 'default' ? (
-          <span className="rounded-[5px] border border-rule-soft bg-panel px-2 py-[5px] font-mono text-[11px] text-ink-soft">
+          <span className={`${SQUIRCLE_SM} border border-rule-soft bg-panel px-2 py-[5px] font-mono text-[11px] text-ink-soft`}>
             cqx config set {rule.rule}.full {config.full}
           </span>
         ) : null}

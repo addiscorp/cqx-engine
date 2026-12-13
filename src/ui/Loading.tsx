@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import type { Stage } from '../engine/index.js';
+import { SQUIRCLE_LG } from './classes.js';
 
 /**
  * Seconds since a phase began.
@@ -167,7 +168,7 @@ function Analysis({
 /** The first commit of a repository nobody has published: nothing to keep. */
 export function Analysing({ repo, at, stage }: { repo: string; at: string | null; stage: Stage }) {
   return (
-    <div className="rounded-lg border border-dashed border-rule px-[18px] pb-[52px] pt-[46px] text-center text-ink-soft">
+    <div className={`${SQUIRCLE_LG} border border-dashed border-rule px-[18px] pb-[52px] pt-[46px] text-center text-ink-soft`}>
       <div className="mb-[26px] text-[15px] text-ink">One moment while we generate a report</div>
       <div className="mx-auto max-w-[340px] text-left font-mono text-[11.5px]">
         <Phases stage={stage} />

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 import type { Brand, Catalog, Dataset, View } from '../engine/index.js';
 import { RepoInput } from './RepoInput.js';
@@ -69,6 +69,8 @@ export function Header({
   onGo,
   onSearch,
   totals = true,
+  themeControl,
+  endSlot,
 }: {
   catalog: Catalog | null;
   source: string;
@@ -85,6 +87,10 @@ export function Header({
    * decided which one is the answer.
    */
   totals?: boolean;
+  /** Optional host-supplied theme control (e.g. `@addiscorp/kit/theme`'s `ThemeToggle`). */
+  themeControl?: ReactNode;
+  /** Optional trailing controls supplied by the host deployment. */
+  endSlot?: ReactNode;
 }) {
   // The bar publishes its own height as `--cqx-head`, and anything that has to
   // sit directly under it reads that rather than the declared `--head`.
@@ -191,6 +197,12 @@ export function Header({
             </b>
             s
           </span>
+        ) : null}
+        {themeControl || endSlot ? (
+          <div className={totals ? 'flex items-center gap-2' : 'ml-auto flex items-center gap-2'}>
+            {themeControl}
+            {endSlot}
+          </div>
         ) : null}
       </div>
     </header>

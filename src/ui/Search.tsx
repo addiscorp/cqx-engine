@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Dataset } from '../engine/index.js';
 import type { View } from '../engine/index.js';
 import { buildIndex, search, KIND_LABEL, KIND_ORDER, type Hit } from '../engine/index.js';
+import { SQUIRCLE_MD, SQUIRCLE_XL, SQUIRCLE_XS } from './classes.js';
 
 /**
  * The way across.
@@ -21,7 +22,7 @@ const SHOWN = 24;
 
 /** A result. Four columns where there is room, three on a phone. */
 const ROW = [
-  'grid w-full cursor-pointer items-baseline gap-2.5 rounded-md border-0 bg-transparent',
+  `grid w-full cursor-pointer items-baseline gap-2.5 ${SQUIRCLE_MD} border-0 bg-transparent`,
   'px-[9px] py-1.5 text-left text-ink',
   'grid-cols-[62px_minmax(0,1fr)_auto] min-[620px]:grid-cols-[62px_minmax(0,auto)_minmax(0,1fr)_auto]',
   'aria-selected:bg-rule-soft',
@@ -45,7 +46,7 @@ function Chip({ kind }: { kind: Hit['kind'] }) {
     <span
       data-cqx="hit-kind"
       className={
-        'self-center rounded border py-px text-center font-mono text-[9.5px] uppercase tracking-[0.06em] ' +
+        `self-center ${SQUIRCLE_XS} border py-px text-center font-mono text-[9.5px] uppercase tracking-[0.06em] ` +
         (TONE[kind] ?? 'border-rule-soft text-ink-faint')
       }
     >
@@ -132,7 +133,7 @@ export function Search({
       }}
     >
       <div
-        className="flex max-h-full w-[min(680px,100%)] flex-col self-start overflow-hidden rounded-[10px] border border-rule bg-ground shadow-[0_18px_50px_rgb(0_0_0/0.22)] animate-open motion-reduce:animate-none"
+        className={`flex max-h-full w-[min(680px,100%)] flex-col self-start overflow-hidden ${SQUIRCLE_XL} border border-rule bg-ground shadow-[0_18px_50px_rgb(0_0_0/0.22)] animate-open motion-reduce:animate-none`}
         role="dialog" aria-modal="true" aria-label="Search this repository">
         <div className="flex items-center gap-2.5 border-b border-rule px-3.5 py-3">
           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
@@ -155,7 +156,7 @@ export function Search({
             className="min-w-0 flex-auto border-0 bg-transparent p-0 font-mono text-[15px] text-ink outline-none placeholder:text-ink-faint"
           />
           <button
-            className="cursor-pointer rounded border border-rule bg-transparent px-1.5 py-px font-mono text-[10.5px] text-ink-faint hover:border-button hover:text-ink"
+            className={`cursor-pointer ${SQUIRCLE_XS} border border-rule bg-transparent px-1.5 py-px font-mono text-[10.5px] text-ink-faint hover:border-button hover:text-ink`}
             onClick={onClose}
             aria-label="Close"
           >
@@ -273,7 +274,7 @@ export function SearchButton({ onOpen }: { onOpen: () => void }) {
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
   return (
     <button
-      className="inline-flex cursor-pointer items-center gap-[7px] rounded-md border border-rule bg-panel py-1 pl-[9px] pr-2 text-[12.5px] text-ink-soft hover:border-button hover:text-ink"
+      className={`inline-flex cursor-pointer items-center gap-[7px] ${SQUIRCLE_MD} border border-rule bg-panel py-1 pl-[9px] pr-2 text-[12.5px] text-ink-soft hover:border-button hover:text-ink`}
       onClick={onOpen}
       aria-label="Search this repository"
     >

@@ -17,14 +17,29 @@
 export const H2 = 'mb-[3px] text-[24px] leading-tight tracking-[-0.02em] text-balance text-ink';
 export const LEDE = 'mb-4 max-w-[66ch] text-[14px] text-ink-soft [overflow-wrap:anywhere]';
 
+/**
+ * Progressive squircles where CSS Borders 4 is supported; circular fallbacks
+ * everywhere else. Rectangular radii scale ~1.4x–1.5x inside `@supports` so
+ * the superellipse curve matches the circular fallback's visual softness.
+ */
+export const SQUIRCLE_XL =
+  'rounded-[10px] supports-[corner-shape:squircle]:[corner-shape:squircle] supports-[corner-shape:squircle]:rounded-[15px]';
+export const SQUIRCLE_LG =
+  'rounded-lg supports-[corner-shape:squircle]:[corner-shape:squircle] supports-[corner-shape:squircle]:rounded-[12px]';
+export const SQUIRCLE_MD =
+  'rounded-md supports-[corner-shape:squircle]:[corner-shape:squircle] supports-[corner-shape:squircle]:rounded-[9px]';
+export const SQUIRCLE_SM =
+  'rounded-[5px] supports-[corner-shape:squircle]:[corner-shape:squircle] supports-[corner-shape:squircle]:rounded-[7px]';
+export const SQUIRCLE_XS =
+  'rounded supports-[corner-shape:squircle]:[corner-shape:squircle] supports-[corner-shape:squircle]:rounded-[6px]';
+
 /** Nothing to show, said in the space the something would have taken. */
-export const EMPTY =
-  'rounded-lg border border-dashed border-rule px-[18px] py-[38px] text-center text-ink-soft';
+export const EMPTY = `${SQUIRCLE_LG} border border-dashed border-rule px-[18px] py-[38px] text-center text-ink-soft`;
 
 /** A wall of small things, each worth clicking. */
 export const CARD_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(204px,1fr))] gap-[9px]';
 export const CARD = [
-  'flex cursor-pointer flex-col gap-[7px] rounded-lg border border-rule-soft bg-panel',
+  `flex cursor-pointer flex-col gap-[7px] ${SQUIRCLE_LG} border border-rule-soft bg-panel`,
   'px-3 py-[11px] text-left text-ink',
   'hover:border-button hover:bg-rule-soft',
 ].join(' ');
@@ -40,7 +55,7 @@ export const SECT =
   'mb-2 mt-[22px] font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-faint';
 
 /** A table that may be wider than the column it is in. */
-export const TABLE_WRAP = 'overflow-x-auto rounded-lg border border-rule-soft bg-panel';
+export const TABLE_WRAP = `overflow-x-auto ${SQUIRCLE_LG} border border-rule-soft bg-panel`;
 export const TABLE = 'w-full border-collapse font-mono text-[12.5px]';
 export const TH =
   'whitespace-nowrap border-b border-rule px-3 py-2 text-left text-[10px] uppercase tracking-[0.07em] text-ink-faint';

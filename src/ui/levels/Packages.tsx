@@ -4,7 +4,7 @@ import type { Package } from '../../engine/index.js';
 import { edgeId, freshPackages, loadDataset, packageEdges } from '../../engine/index.js';
 
 import { EffectBadges } from '../EffectBadges.js';
-import { BAR, BAR_FILL, CARD, CARD_GRID, CARD_META, CARD_NAME, H2, LEDE } from '../classes.js';
+import { BAR, BAR_FILL, CARD, CARD_GRID, CARD_META, CARD_NAME, H2, LEDE, SQUIRCLE_LG, SQUIRCLE_MD } from '../classes.js';
 import type { GraphEdge, GraphNode } from '../Graph.js';
 
 /**
@@ -23,7 +23,7 @@ type Tab = 'grid' | 'graph';
 const ATTEMPTS = 4;
 
 const TAB =
-  'rounded-[6px] border px-2.5 py-[3px] font-mono text-[11.5px] cursor-pointer bg-transparent';
+  `${SQUIRCLE_MD} border px-2.5 py-[3px] font-mono text-[11.5px] cursor-pointer bg-transparent`;
 const TAB_ON = 'border-button bg-rule-soft text-ink';
 const TAB_OFF = 'border-rule-soft text-ink-soft hover:border-button';
 
@@ -71,7 +71,7 @@ export function PackagesLevel({
       {tab === 'graph' ? (
         <Suspense
           fallback={
-            <div className="rounded-lg border border-rule-soft bg-panel px-[18px] py-[38px] text-center font-mono text-[12px] text-ink-faint">
+            <div className={`${SQUIRCLE_LG} border border-rule-soft bg-panel px-[18px] py-[38px] text-center font-mono text-[12px] text-ink-faint`}>
               drawing the graph…
             </div>
           }

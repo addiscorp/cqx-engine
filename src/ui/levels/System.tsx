@@ -1,6 +1,6 @@
 import type { EffectRow } from '../../engine/index.js';
 
-import { ACC, DIM, H2, HOT, LEDE, LOC, SECT, TABLE, TABLE_WRAP, TD, TH, TR } from '../classes.js';
+import { ACC, DIM, H2, HOT, LEDE, LOC, SECT, SQUIRCLE_XS, TABLE, TABLE_WRAP, TD, TH, TR } from '../classes.js';
 
 /**
  * What the binaries touch outside themselves.
@@ -75,7 +75,7 @@ export function SystemLevel({ effects }: { effects: EffectRow[] }) {
             <span
               key={name}
               className={
-                'whitespace-nowrap rounded border px-1.5 py-px font-mono text-[10.5px] leading-[1.45] ' +
+                `whitespace-nowrap ${SQUIRCLE_XS} border px-1.5 py-px font-mono text-[10.5px] leading-[1.45] ` +
                 (name === '<dynamic>' ? 'border-rule text-ink-soft' : 'border-button text-accent')
               }
             >

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { SQUIRCLE_LG, SQUIRCLE_MD, SQUIRCLE_SM } from './classes.js';
 import {
   forceCenter,
   forceCollide,
@@ -178,7 +179,7 @@ export function Graph({
 
   if (nodes.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-rule px-[18px] py-[38px] text-center text-ink-soft">
+      <div className={`${SQUIRCLE_LG} border border-dashed border-rule px-[18px] py-[38px] text-center text-ink-soft`}>
         {empty}
       </div>
     );
@@ -207,7 +208,7 @@ export function Graph({
         </div>
       )}
 
-      <div className="relative overflow-hidden rounded-lg border border-rule-soft bg-panel">
+      <div className={`relative overflow-hidden ${SQUIRCLE_LG} border border-rule-soft bg-panel`}>
         <div ref={host} className="h-[560px] w-full [&_svg]:block [&_svg]:size-full" />
 
         <button
@@ -215,13 +216,13 @@ export function Graph({
           aria-expanded={open}
           title="Layout settings"
           onClick={() => setOpen((v) => !v)}
-          className="absolute right-2.5 top-2.5 rounded-[6px] border border-rule-soft bg-ground px-2 py-1 text-[13px] leading-none text-ink-soft hover:border-button"
+          className={`absolute right-2.5 top-2.5 ${SQUIRCLE_MD} border border-rule-soft bg-ground px-2 py-1 text-[13px] leading-none text-ink-soft hover:border-button`}
         >
           ⚙
         </button>
 
         {open ? (
-          <div className="absolute right-2.5 top-11 z-10 w-[260px] rounded-lg border border-rule bg-ground p-3 shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
+          <div className={`absolute right-2.5 top-11 z-10 w-[260px] ${SQUIRCLE_LG} border border-rule bg-ground p-3 shadow-[0_10px_30px_rgba(0,0,0,0.35)]`}>
             {PHYSICS.map((p) => (
               <label key={p.key} className="mb-2 flex items-center gap-2 text-[11.5px] text-ink-soft">
                 <span className="w-[88px] shrink-0">{p.label}</span>
@@ -242,7 +243,7 @@ export function Graph({
             ))}
             <button
               type="button"
-              className="mt-1 w-full rounded-[5px] border border-rule-soft px-2 py-1 font-mono text-[11px] text-ink-soft hover:border-button"
+              className={`mt-1 w-full ${SQUIRCLE_SM} border border-rule-soft px-2 py-1 font-mono text-[11px] text-ink-soft hover:border-button`}
               onClick={() => {
                 physicsRef.current = { ...DEFAULTS };
                 setPhysics({ ...DEFAULTS });

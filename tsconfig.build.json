@@ -6,6 +6,5 @@
     "rootDir": "src",
     "sourceMap": true
   },
-  "include": ["src"],
-  "exclude": ["src/brand"]
+  "include": ["src"]
 }

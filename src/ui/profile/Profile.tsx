@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import {
   fetchMeta,
@@ -48,6 +48,8 @@ export function Profile({
   host,
   known,
   path,
+  themeControl,
+  endSlot,
 }: {
   host: () => Host;
   /**
@@ -73,6 +75,10 @@ export function Profile({
    * function the browser uses, so the two cannot drift.
    */
   path?: string | null;
+  /** Optional host-supplied theme control (e.g. `@addiscorp/kit/theme`'s `ThemeToggle`). */
+  themeControl?: ReactNode;
+  /** Optional trailing controls passed to the header. */
+  endSlot?: ReactNode;
 }) {
   const {
     catalog,
@@ -220,6 +226,8 @@ export function Profile({
           // The cover carries the same numbers, 200px below and larger. Two
           // places saying it is a page that has not decided which is the answer.
           totals={false}
+          themeControl={themeControl}
+          endSlot={endSlot}
         />
       </div>
 
