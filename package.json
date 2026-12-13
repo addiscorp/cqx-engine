@@ -6,10 +6,10 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cqxai/cqx-engine.git"
+    "url": "git+https://github.com/addiscorp/cqx-engine.git"
   },
   "homepage": "https://cqx.dev",
-  "bugs": "https://github.com/cqxai/cqx-engine/issues",
+  "bugs": "https://github.com/addiscorp/cqx-engine/issues",
   "keywords": [
     "cqx",
     "rust",
